@@ -982,7 +982,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStaminaUI
   staminaSlider: {fileID: 369202158}
-  staminaController: {fileID: 2058969592}
+  staminaController: {fileID: 2102678139}
   phaseIcons:
   - {fileID: 352447216}
   - {fileID: 945086016}
@@ -1491,7 +1491,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStaminaController
   maxStamina: 100
   parryDamage: 10
-  maxPhases: 1
+  maxPhases: 2
   recoveryDelay: 2
   debugDamage: 20
   debugDamageKey: 25
@@ -3487,7 +3487,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStaminaUI
   staminaSlider: {fileID: 1908744327}
-  staminaController: {fileID: 2058969592}
+  staminaController: {fileID: 836600845}
   phaseIcons:
   - {fileID: 352447216}
   - {fileID: 945086016}
@@ -3881,7 +3881,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStaminaController
   maxStamina: 100
   parryDamage: 10
-  maxPhases: 1
+  maxPhases: 3
   recoveryDelay: 3
   debugDamage: 20
   debugDamageKey: 25
