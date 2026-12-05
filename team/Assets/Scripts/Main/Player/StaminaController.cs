@@ -3,43 +3,49 @@ using UnityEngine;
 public class StaminaController : MonoBehaviour
 {
     [Header("スタミナ設定")]
-    //スタミナ最大値
-    [SerializeField] private float maxStamina = 100f;
-    //スタミナ消費量
-    [SerializeField] private float swingCost = 10f;
-    //スタミナ回復量
-    [SerializeField] private float recoverySpeed = 5f;
+    [SerializeField] private float _maxStamina = 100f;
+    [SerializeField] private float _swingCost = 10f;
+    [SerializeField] private float _recoverySpeed = 5f;
 
     public float CurrentStamina { get; private set; }
-
-    public float StaminaNormalized => CurrentStamina / maxStamina;
+    public float StaminaNormalized => CurrentStamina / _maxStamina;
 
     private void Start()
     {
-        CurrentStamina = maxStamina;
+        CurrentStamina = _maxStamina;
     }
 
     private void Update()
     {
-        // スタミナ回復
-        CurrentStamina += recoverySpeed * Time.deltaTime;
-
-        CurrentStamina = Mathf.Clamp(
-            CurrentStamina,
-            0f,
-            maxStamina
-        );
+        CurrentStamina += _recoverySpeed * Time.deltaTime;
+        CurrentStamina = Mathf.Clamp(CurrentStamina, 0f, _maxStamina);
     }
 
     public bool ConsumeStamina()
     {
-        if (CurrentStamina < swingCost)
+        float cost = GetStaminaCost();
+
+        if (CurrentStamina < cost)
         {
             return false;
         }
 
-        CurrentStamina -= swingCost;
+        CurrentStamina -= cost;
+
+        Debug.Log("スタミナ消費量：" + cost);
 
         return true;
+    }
+
+    private float GetStaminaCost()
+    {
+        // 難易度データが存在しない場合でも通常の消費量で動作させる
+        if (DifficultyManager.Instance == null || DifficultyManager.Instance.CurrentData == null)
+        {
+            return _swingCost;
+        }
+
+        // 難易度ごとの補正値を反映する
+        return _swingCost * DifficultyManager.Instance.CurrentData.StaminaCostMultiplier;
     }
 }

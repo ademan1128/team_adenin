@@ -3953,6 +3953,54 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 638173170}
   m_CullTransparentMesh: 1
+--- !u!1 &660077373
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 660077375}
+  - component: {fileID: 660077374}
+  m_Layer: 0
+  m_Name: DifficultyManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &660077374
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 660077373}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 399c35e87f19b3f4d92b050cd1700d53, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DifficultyManager
+  _easyData: {fileID: 11400000, guid: 24de01990c9d52441aa3c53580e1ffd9, type: 2}
+  _normalData: {fileID: 11400000, guid: 3885234a38603f34b93ef1873cee6475, type: 2}
+  _hardData: {fileID: 11400000, guid: 95457099872f3244d8cee1bbbc5e96f0, type: 2}
+  _defaultDifficulty: 2
+--- !u!4 &660077375
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 660077373}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &728379626
 GameObject:
   m_ObjectHideFlags: 0
@@ -7231,9 +7279,9 @@ MonoBehaviour:
   selectSE: {fileID: 0}
   seVolume: 0.8
   tutorialSceneName: TutorialScene
-  easySceneName: Test Scene 4
-  normalSceneName: Test Scene 4
-  hardSceneName: Test Scene 4
+  easySceneName: Test Scene 5
+  normalSceneName: Test Scene 5
+  hardSceneName: Test Scene 5
   sceneFadeGroup: {fileID: 2011277624}
   sceneFadeDuration: 0.4
 --- !u!1 &1722128876
@@ -8795,3 +8843,4 @@ SceneRoots:
   - {fileID: 1287837745}
   - {fileID: 1010910719}
   - {fileID: 1510833779}
+  - {fileID: 660077375}

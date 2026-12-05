@@ -102,9 +102,17 @@ public class HealthGauge : MonoBehaviour
     // パリィを見逃したとき
     private void OnParryFailure()
     {
-        TakeDamage(missedParryDamageRate);
+        float damageRate = missedParryDamageRate;
 
-        Debug.Log("パリィ失敗！Playerがダメージを受けた！");
+        // 難易度に応じてプレイヤーが受けるダメージを調整する
+        if (DifficultyManager.Instance != null && DifficultyManager.Instance.CurrentData != null)
+        {
+            damageRate *= DifficultyManager.Instance.CurrentData.EnemyDamageMultiplier;
+        }
+
+        TakeDamage(damageRate);
+
+        Debug.Log("パリィ失敗！Playerが受けたダメージ：" + damageRate);
     }
 
     // HPゲージの変動
