@@ -181,6 +181,13 @@ public class DifficultySelectionController : MonoBehaviour
             return;
         }
 
+        // 難易度の保存に失敗した場合はシーン遷移を行わない
+        if (!TryApplyBattleDifficulty(difficulty))
+        {
+            Debug.LogError("戦闘用の難易度設定に失敗しました。");
+            return;
+        }
+
         // 入力ロック
         isInputLocked = true;
 
@@ -420,5 +427,49 @@ public class DifficultySelectionController : MonoBehaviour
 
         // 読み込み完了まで待機
         yield return loadOperation;
+    }
+
+    // タイトル画面の難易度を戦闘用の難易度へ変換する
+    private bool TryApplyBattleDifficulty(TitleDifficulty difficulty)
+    {
+        DifficultyManager manager = DifficultyManager.Instance;
+
+        // 難易度が保存されないまま戦闘が始まることを防ぐ
+        if (manager == null)
+        {
+            Debug.LogError("DifficultyManagerが存在しません。");
+            return false;
+        }
+
+        DifficultyManager.Difficulty battleDifficulty;
+
+        // タイトル画面と戦闘側では異なるenumを使用しているため変換する
+        switch (difficulty)
+        {
+            case TitleDifficulty.Tutorial:
+                battleDifficulty = DifficultyManager.Difficulty.Normal;
+                break;
+
+            case TitleDifficulty.Easy:
+                battleDifficulty = DifficultyManager.Difficulty.Easy;
+                break;
+
+            case TitleDifficulty.Normal:
+                battleDifficulty = DifficultyManager.Difficulty.Normal;
+                break;
+
+            case TitleDifficulty.Hard:
+                battleDifficulty = DifficultyManager.Difficulty.Hard;
+                break;
+
+            default:
+                Debug.LogError("対応していない難易度です。");
+                return false;
+        }
+
+        // シーン遷移後も選択した難易度を使用できるように保存する
+        manager.SetDifficulty(battleDifficulty);
+
+        return manager.CurrentData != null && manager.CurrentDifficulty == battleDifficulty;
     }
 }

@@ -106,7 +106,17 @@ public class EnemyStaminaController : MonoBehaviour
     // パリィ成功時
     public void TakeParryDamage()
     {
-        ApplyDamage(parryDamage);
+        float damage = parryDamage;
+
+        // 難易度に応じてパリィ成功時のスタミナ減少量を調整する
+        if (DifficultyManager.Instance != null && DifficultyManager.Instance.CurrentData != null)
+        {
+            damage *= DifficultyManager.Instance.CurrentData.PlayerDamageMultiplier;
+        }
+
+        ApplyDamage(damage);
+
+        Debug.Log("敵へのパリィダメージ：" + damage);
     }
 
 

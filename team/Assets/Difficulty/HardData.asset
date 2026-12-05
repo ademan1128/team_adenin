@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4cb56a85bb1c42a4a9699c906ff4e22c, type: 3}
   m_Name: HardData
   m_EditorClassIdentifier: Assembly-CSharp::DifficultyData
-  _difficultyName: Normal
-  _staminaCostMultiplier: 1
-  _enemyMotionSpeed: 1
-  _enemyDamageMultiplier: 1
-  _playerDamageMultiplier: 1
-  _parryWindowMultiplier: 1
-  _enableAdditionalAttack: 0
-  _enableSpecialAttack: 0
+  _difficultyName: Hard
+  _staminaCostMultiplier: 1.5
+  _enemyMotionSpeed: 1.2
+  _enemyDamageMultiplier: 1.5
+  _playerDamageMultiplier: 0.5
+  _parryWindowMultiplier: 0.75
+  _enableAdditionalAttack: 1
+  _enableSpecialAttack: 1

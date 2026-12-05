@@ -16,3 +16,7 @@ MonoBehaviour:
   attackParryFrames: 13
   pounceAttackParryFrames: 16
   downAttackParryFrames: 7
+  _additionalAttackTrigger: AdditionalAttack
+  _additionalAttackParryFrames: 12
+  _specialAttackTrigger: 
+  _specialAttackParryFrames: 0
