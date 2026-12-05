@@ -1,6 +1,6 @@
 using UnityEngine;
-using TMPro;
 using System.Collections;
+using System.Collections.Generic;
 
 public class PhaseManager : MonoBehaviour
 {
@@ -23,11 +23,12 @@ public class PhaseManager : MonoBehaviour
     [Header("フェーズ設定")]
     [SerializeField] private PhaseData[] phases;
 
-    [Header("UI設定")]
-    [SerializeField] private TMP_Text waveText;
+    [Header("Wave演出")]
+    [SerializeField] private WaveTransitionUI waveTransitionUI;
 
-    [Header("移行設定")]
-    [SerializeField] private float transitionDelay = 3f;
+    [Header("プレイヤー設定")]
+    [SerializeField] private GameObject playerVisualRoot;
+
 
     // 現在のフェーズ
     private int currentPhase = 1;
@@ -44,12 +45,51 @@ public class PhaseManager : MonoBehaviour
     // 現在戦闘中の敵
     public EnemyStaminaController CurrentEnemy { get; private set; }
 
+
+    // SpriteRendererの元の状態を保存
+    private Dictionary<SpriteRenderer, bool> spriteRendererStates =
+        new Dictionary<SpriteRenderer, bool>();
+
+
+    // ゲーム開始
     private void Start()
     {
-        waveText.gameObject.SetActive(false);
+        if (phases == null || phases.Length == 0)
+        {
+            Debug.LogError("フェーズが設定されていません！");
+            return;
+        }
 
-        StartPhase(currentPhase);
+        if (waveTransitionUI == null)
+        {
+            Debug.LogError("WaveTransitionUIが設定されていません！");
+            return;
+        }
+
+        // 最初のWave表示から開始
+        StartCoroutine(StartGame());
     }
+
+
+    // ゲーム開始処理
+    private IEnumerator StartGame()
+    {
+        // プレイヤーと敵の見た目を非表示
+        SetBattleVisualsVisible(false);
+
+        // WAVE 1 / 3 を表示
+        yield return waveTransitionUI.PlayWave(
+            currentPhase,
+            phases.Length
+        );
+
+        // 最初のフェーズ開始
+        StartPhase(currentPhase);
+
+        // キャラクターの見た目を表示
+        SetBattleVisualsVisible(true);
+    }
+
 
     // フェーズ開始
     private void StartPhase(int phase)
@@ -81,6 +121,7 @@ public class PhaseManager : MonoBehaviour
             }
         }
 
+
         // 全敵UIを非表示
         foreach (PhaseData p in phases)
         {
@@ -88,10 +129,12 @@ public class PhaseManager : MonoBehaviour
                 p.enemyUI.SetActive(false);
         }
 
+
         // 現在の敵をリセット
         CurrentEnemy = null;
 
         remainingEnemies = 0;
+
 
         // 現在のフェーズの敵を有効化
         foreach (GameObject enemy in data.enemies)
@@ -121,10 +164,12 @@ public class PhaseManager : MonoBehaviour
             else
             {
                 Debug.LogWarning(
-                    enemy.name + " にEnemyStaminaControllerがありません"
+                    enemy.name +
+                    " にEnemyStaminaControllerがありません"
                 );
             }
         }
+
 
         // 対応する敵UIを表示
         if (data.enemyUI != null)
@@ -143,6 +188,7 @@ public class PhaseManager : MonoBehaviour
         }
     }
 
+
     // 敵を登録
     private void RegisterEnemy(EnemyStaminaController enemy)
     {
@@ -155,6 +201,7 @@ public class PhaseManager : MonoBehaviour
         Debug.Log("敵登録：残り敵数 " + remainingEnemies);
     }
 
+
     // 敵が倒されたとき
     private void EnemyDefeated()
     {
@@ -165,11 +212,13 @@ public class PhaseManager : MonoBehaviour
 
         Debug.Log("敵を撃破！残り：" + remainingEnemies);
 
+        // 全敵撃破
         if (remainingEnemies <= 0)
         {
             StartCoroutine(ChangePhase());
         }
     }
+
 
     // フェーズ移行
     private IEnumerator ChangePhase()
@@ -186,32 +235,120 @@ public class PhaseManager : MonoBehaviour
             yield break;
         }
 
+
+        // プレイヤーと敵の見た目を非表示
+        SetBattleVisualsVisible(false);
+
+
         // 次のフェーズへ
         currentPhase++;
 
-        PhaseData data = phases[currentPhase - 1];
+        Debug.Log("次のWaveへ移行します");
 
-        // WAVE表示
-        waveText.text = data.phaseName;
-        waveText.gameObject.SetActive(true);
 
-        Debug.Log(data.phaseName);
+        // 次のWave表示
+        yield return waveTransitionUI.PlayWave(
+            currentPhase,
+            phases.Length
+        );
 
-        // 指定時間待機
-        yield return new WaitForSeconds(transitionDelay);
 
-        // WAVE表示を消す
-        waveText.gameObject.SetActive(false);
-
-        // 次のフェーズ開始
+        // バナーが消えた後に次の敵を出現
         StartPhase(currentPhase);
 
+
+        // プレイヤーと敵の見た目を表示
+        SetBattleVisualsVisible(true);
+
+
+        Debug.Log("WAVE " + currentPhase + " 開始！");
+
         isChangingPhase = false;
+    }
+
+
+    // キャラクターの見た目を非表示・表示
+    private void SetBattleVisualsVisible(bool visible)
+    {
+        // 非表示にする
+        if (!visible)
+        {
+            spriteRendererStates.Clear();
+
+
+            // プレイヤーのスプライトを取得
+            if (playerVisualRoot != null)
+            {
+                SpriteRenderer[] playerSprites =
+                    playerVisualRoot.GetComponentsInChildren<SpriteRenderer>(true);
+
+                foreach (SpriteRenderer sprite in playerSprites)
+                {
+                    if (sprite == null)
+                        continue;
+
+                    if (spriteRendererStates.ContainsKey(sprite))
+                        continue;
+
+                    spriteRendererStates[sprite] = sprite.enabled;
+
+                    sprite.enabled = false;
+                }
+            }
+
+
+            // 全フェーズの敵のスプライトを取得
+            foreach (PhaseData phase in phases)
+            {
+                foreach (GameObject enemy in phase.enemies)
+                {
+                    if (enemy == null)
+                        continue;
+
+                    SpriteRenderer[] enemySprites =
+                        enemy.GetComponentsInChildren<SpriteRenderer>(true);
+
+                    foreach (SpriteRenderer sprite in enemySprites)
+                    {
+                        if (sprite == null)
+                            continue;
+
+                        if (spriteRendererStates.ContainsKey(sprite))
+                            continue;
+
+                        // 元の状態を保存
+                        spriteRendererStates[sprite] = sprite.enabled;
+
+                        // 非表示
+                        sprite.enabled = false;
+                    }
+                }
+            }
+        }
+
+
+        // 表示する
+        else
+        {
+            foreach (var state in spriteRendererStates)
+            {
+                if (state.Key != null)
+                {
+                    // 元の表示状態に戻す
+                    state.Key.enabled = state.Value;
+                }
+            }
+
+            spriteRendererStates.Clear();
+        }
     }
 
     private void OnDestroy()
     {
         // 敵のイベント登録解除
+        if (phases == null)
+            return;
+
         foreach (PhaseData phase in phases)
         {
             foreach (GameObject enemy in phase.enemies)

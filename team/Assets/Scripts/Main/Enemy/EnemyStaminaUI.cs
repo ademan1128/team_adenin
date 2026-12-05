@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
@@ -6,25 +7,17 @@ public class EnemyStaminaUI : MonoBehaviour
 {
     [Header("参照")]
 
-    // スタミナを表示するSlider
     [SerializeField] private Slider staminaSlider;
-
-    // 対応する敵のスタミナ管理スクリプト
     [SerializeField] private EnemyStaminaController staminaController;
-
-    // 段階を表示する〇のImage
     [SerializeField] private Image[] phaseIcons;
-
 
     [Header("アニメーション")]
 
-    // ゲージのアニメーション時間
     [SerializeField] private float animationDuration = 0.2f;
 
-    // ゲージのTween
     private Tween staminaTween;
 
-    private void Start()
+    private void OnEnable()
     {
         if (staminaController == null)
         {
@@ -32,24 +25,36 @@ public class EnemyStaminaUI : MonoBehaviour
             return;
         }
 
-        // Sliderの最大値を設定
-        staminaSlider.minValue = 0f;
-        staminaSlider.maxValue = 1f;
-
-        // 現在のスタミナを反映
-        staminaSlider.value = staminaController.StaminaNormalized;
-
-        // 現在の段階を反映
-        UpdatePhaseUI();
-
-        // イベント登録
         staminaController.OnStaminaChanged += UpdateStaminaUI;
         staminaController.OnPhaseChanged += OnPhaseChanged;
+
+        RefreshUI();
+    }
+
+    // 現在のスタミナと段階を反映
+    private void RefreshUI()
+    {
+        if (staminaController == null)
+            return;
+
+        if (staminaSlider != null)
+        {
+            staminaSlider.minValue = 0f;
+            staminaSlider.maxValue = 1f;
+
+            staminaTween?.Kill();
+            staminaSlider.value = staminaController.StaminaNormalized;
+        }
+
+        UpdatePhaseUI();
     }
 
     // スタミナゲージの更新
     private void UpdateStaminaUI(float stamina)
     {
+        if (staminaSlider == null || staminaController == null)
+            return;
+
         float targetValue = staminaController.StaminaNormalized;
 
         staminaTween?.Kill();
@@ -65,18 +70,24 @@ public class EnemyStaminaUI : MonoBehaviour
         UpdatePhaseUI();
     }
 
-    // 〇の表示更新処理
+    // 段階表示の更新
     private void UpdatePhaseUI()
     {
+        if (staminaController == null || phaseIcons == null)
+            return;
+
         int remainingPhases = staminaController.RemainingPhases;
 
         for (int i = 0; i < phaseIcons.Length; i++)
         {
-            phaseIcons[i].enabled = i < remainingPhases;
+            if (phaseIcons[i] != null)
+            {
+                phaseIcons[i].enabled = i < remainingPhases;
+            }
         }
     }
 
-    private void OnDestroy()
+    private void OnDisable()
     {
         staminaTween?.Kill();
 
