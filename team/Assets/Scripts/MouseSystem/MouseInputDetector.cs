@@ -4,13 +4,13 @@ using UnityEngine.InputSystem;
 public class MouseInputDetector : MonoBehaviour
 {
     [Header("マウスの振り判定")]
-    [SerializeField] private float swingSpeedThreshold = 50000f;
+    [SerializeField] private float swingSpeedThreshold;
 
     [Header("パリィ受付時間")]
-    [SerializeField] private float parryWindow = 0.2f;
+    [SerializeField] private float parryWindow;
 
     [Header("スイング再判定までの時間")]
-    [SerializeField] private float swingCooldown = 0.2f;
+    [SerializeField] private float swingCooldown;
 
     private float nextSwingTime;
 
@@ -63,6 +63,10 @@ public class MouseInputDetector : MonoBehaviour
         previousMousePosition = Mouse.current.position.ReadValue();
     }
 
+    private void OnGUI()
+    {
+        GUI.Label(new Rect(10, 10, 400, 30), $"Speed: {mouseSpeed:F2}  FPS: {1f / Time.deltaTime:F0}");
+    }
 
     private void Update()
     {
@@ -78,7 +82,7 @@ public class MouseInputDetector : MonoBehaviour
 
         mouseDelta = currentMousePosition - previousMousePosition;
 
-        mouseSpeed = mouseDelta.magnitude /
+        mouseSpeed = (mouseDelta.magnitude / Screen.height) /
             Mathf.Max(Time.deltaTime, 0.0001f);
 
         if (mouseDelta.sqrMagnitude > 0f)

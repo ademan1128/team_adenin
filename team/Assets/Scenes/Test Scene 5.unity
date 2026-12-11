@@ -2867,7 +2867,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5538624811113184494b928dc0b37dfb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MouseInputDetector
-  swingSpeedThreshold: 50000
+  swingSpeedThreshold: 7
   parryWindow: 0.5
   swingCooldown: 0.1
   staminaController: {fileID: 1531331004}
