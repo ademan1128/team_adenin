@@ -855,6 +855,7 @@ MonoBehaviour:
     enemyUI: {fileID: 369202155}
   waveTransitionUI: {fileID: 1763838460}
   playerVisualRoot: {fileID: 1531330998}
+  parryComboManager: {fileID: 1531331007}
 --- !u!1 &298538608
 GameObject:
   m_ObjectHideFlags: 0
@@ -2851,9 +2852,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 424c892a01cf08b47987153e2f30f408, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StaminaController
-  maxStamina: 100
-  swingCost: 10
-  recoverySpeed: 10
+  _maxStamina: 100
+  _swingCost: 10
+  _recoverySpeed: 5
 --- !u!114 &1531331005
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2901,7 +2902,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01b748c11c683cb4988ef7280fe1d1eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParryComboManager
-  enemyParryReceiver: {fileID: 2058969591}
   maxSpecialGauge: 100
   specialGaugeIncrease: 10
 --- !u!1 &1531470747
@@ -4248,8 +4248,8 @@ SceneRoots:
   - {fileID: 1748708167}
   - {fileID: 1257066560}
   - {fileID: 930237698}
-  - {fileID: 559619252}
   - {fileID: 600235915}
   - {fileID: 2117425184}
   - {fileID: 625976290}
   - {fileID: 286508373}
+  - {fileID: 559619252}

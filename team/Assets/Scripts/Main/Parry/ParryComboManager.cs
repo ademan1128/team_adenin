@@ -5,7 +5,7 @@ public class ParryComboManager : MonoBehaviour
     [Header("参照")]
 
     // パリィ判定を管理しているスクリプト
-    [SerializeField] private EnemyParryReceiver enemyParryReceiver;
+    private EnemyParryReceiver enemyParryReceiver;
 
 
     [Header("コンボ設定")]
@@ -40,6 +40,36 @@ public class ParryComboManager : MonoBehaviour
         }
     }
 
+    // PhaseManagerから現在の敵を受け取る
+    public void SetEnemyParryReceiver(EnemyParryReceiver receiver)
+    {
+        // 古い敵のイベント登録を解除
+        if (enemyParryReceiver != null)
+        {
+            enemyParryReceiver.OnParrySuccess -= OnParrySuccess;
+            enemyParryReceiver.OnParryFailure -= OnParryFailure;
+        }
+
+        // 新しい敵を設定
+        enemyParryReceiver = receiver;
+
+        // 新しい敵のイベントを登録
+        if (enemyParryReceiver != null)
+        {
+            enemyParryReceiver.OnParrySuccess += OnParrySuccess;
+            enemyParryReceiver.OnParryFailure += OnParryFailure;
+
+            Debug.Log(
+                "パリィReceiver更新：" + enemyParryReceiver.name
+            );
+        }
+        else
+        {
+            Debug.LogWarning(
+                "EnemyParryReceiverが設定されていません！"
+            );
+        }
+    }
 
     // オブジェクトが無効になったとき
     private void OnDisable()
@@ -51,7 +81,6 @@ public class ParryComboManager : MonoBehaviour
             enemyParryReceiver.OnParryFailure -= OnParryFailure;
         }
     }
-
 
     // パリィ成功時
     private void OnParrySuccess()
@@ -67,7 +96,6 @@ public class ParryComboManager : MonoBehaviour
             AddSpecialGauge();
         }
     }
-
 
     // 必殺ゲージを増やす
     private void AddSpecialGauge()
@@ -112,7 +140,6 @@ public class ParryComboManager : MonoBehaviour
     {
         ResetCombo();
     }
-
 
     // コンボリセット
     public void ResetCombo()
