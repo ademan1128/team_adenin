@@ -2851,9 +2851,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 424c892a01cf08b47987153e2f30f408, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StaminaController
-  maxStamina: 100
-  swingCost: 10
-  recoverySpeed: 10
+  _maxStamina: 100
+  _swingCost: 10
+  _recoverySpeed: 5
 --- !u!114 &1531331005
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2866,7 +2866,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5538624811113184494b928dc0b37dfb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MouseInputDetector
-  swingSpeedThreshold: 50000
+  swingSpeedThreshold: 7
   parryWindow: 0.5
   swingCooldown: 0.1
   staminaController: {fileID: 1531331004}
