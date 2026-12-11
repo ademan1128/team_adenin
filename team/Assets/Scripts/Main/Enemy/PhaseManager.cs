@@ -29,6 +29,9 @@ public class PhaseManager : MonoBehaviour
     [Header("プレイヤー設定")]
     [SerializeField] private GameObject playerVisualRoot;
 
+    [Header("パリィ設定")]
+    [SerializeField] private ParryComboManager parryComboManager;
+
 
     // 現在のフェーズ
     private int currentPhase = 1;
@@ -44,6 +47,9 @@ public class PhaseManager : MonoBehaviour
 
     // 現在戦闘中の敵
     public EnemyStaminaController CurrentEnemy { get; private set; }
+
+    // 現在戦闘中の敵のパリィReceiver
+    public EnemyParryReceiver CurrentEnemyParryReceiver { get; private set; }
 
 
     // SpriteRendererの元の状態を保存
@@ -132,6 +138,7 @@ public class PhaseManager : MonoBehaviour
 
         // 現在の敵をリセット
         CurrentEnemy = null;
+        CurrentEnemyParryReceiver = null;
 
         remainingEnemies = 0;
 
@@ -168,6 +175,25 @@ public class PhaseManager : MonoBehaviour
                     " にEnemyStaminaControllerがありません"
                 );
             }
+
+            // 敵のパリィReceiverを取得
+            EnemyParryReceiver receiver =
+                enemy.GetComponentInChildren<EnemyParryReceiver>(true);
+
+            // 現在の敵のReceiverを設定
+            if (CurrentEnemyParryReceiver == null)
+            {
+                CurrentEnemyParryReceiver = receiver;
+            }
+        }
+
+
+        // ParryComboManagerに現在の敵を渡す
+        if (parryComboManager != null)
+        {
+            parryComboManager.SetEnemyParryReceiver(
+                CurrentEnemyParryReceiver
+            );
         }
 
 
@@ -252,7 +278,6 @@ public class PhaseManager : MonoBehaviour
             phases.Length
         );
 
-
         // バナーが消えた後に次の敵を出現
         StartPhase(currentPhase);
 
@@ -266,7 +291,6 @@ public class PhaseManager : MonoBehaviour
         isChangingPhase = false;
     }
 
-
     // キャラクターの見た目を非表示・表示
     private void SetBattleVisualsVisible(bool visible)
     {
@@ -274,7 +298,6 @@ public class PhaseManager : MonoBehaviour
         if (!visible)
         {
             spriteRendererStates.Clear();
-
 
             // プレイヤーのスプライトを取得
             if (playerVisualRoot != null)
@@ -295,7 +318,6 @@ public class PhaseManager : MonoBehaviour
                     sprite.enabled = false;
                 }
             }
-
 
             // 全フェーズの敵のスプライトを取得
             foreach (PhaseData phase in phases)
@@ -325,7 +347,6 @@ public class PhaseManager : MonoBehaviour
                 }
             }
         }
-
 
         // 表示する
         else

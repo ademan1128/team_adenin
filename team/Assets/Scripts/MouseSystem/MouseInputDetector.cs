@@ -105,11 +105,9 @@ public class MouseInputDetector : MonoBehaviour
                 // Œ»İ‚Ì“G‚ÌReceiver‚ğæ“¾
                 EnemyParryReceiver receiver = null;
 
-                if (phaseManager != null &&
-                    phaseManager.CurrentEnemy != null)
+                if (phaseManager != null)
                 {
-                    receiver = phaseManager.CurrentEnemy
-                        .GetComponent<EnemyParryReceiver>();
+                    receiver = phaseManager.CurrentEnemyParryReceiver;
                 }
 
                 if (receiver == null)
