@@ -430,7 +430,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: -0.038742285, w: 0.9992493}
   m_LocalPosition: {x: 4.551118, y: -0.00000081343484, z: 0}
-  m_LocalScale: {x: 1.0000001, y: 1.0000001, z: 1}
+  m_LocalScale: {x: 1, y: 1.0000001, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1799841270553568648}
@@ -1115,7 +1115,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: -0.24975918, w: 0.96830803}
   m_LocalPosition: {x: 4.3787227, y: -0.0000009372815, z: 0}
-  m_LocalScale: {x: 1.0000001, y: 1.0000001, z: 1}
+  m_LocalScale: {x: 1.0000001, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6604894272855171042}
@@ -1567,6 +1567,7 @@ GameObject:
   - component: {fileID: 2082716830404531650}
   - component: {fileID: 2402336558682591686}
   - component: {fileID: 4433091038945087673}
+  - component: {fileID: 4433091038945087674}
   m_Layer: 0
   m_Name: "R\u4E0A\u8155"
   m_TagString: Untagged
@@ -1628,6 +1629,22 @@ MonoBehaviour:
     m_Extent: {x: 2.55647, y: 2.7000008, z: 0}
   m_AlwaysUpdate: 1
   m_AutoRebind: 0
+--- !u!114 &4433091038945087674
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4172359997404582155}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed8b1ae4e4e52b34ea557c1c11e076fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.2D.Animation.Runtime::UnityEngine.U2D.Animation.SpriteResolver
+  m_CategoryHash: 0
+  m_labelHash: 0
+  m_SpriteKey: 0
+  m_SpriteHash: 0
 --- !u!1 &4438038841140130136
 GameObject:
   m_ObjectHideFlags: 0
@@ -1843,6 +1860,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6399985512846370868}
   - component: {fileID: 6399985512846370869}
+  - component: {fileID: 6399985512846370870}
   m_Layer: 0
   m_Name: "\u4E3B\u4EBA\u516C\u4EEE_\u30D1\u30FC\u30C4\u5206\u3051 1"
   m_TagString: Untagged
@@ -2408,8 +2426,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5195264177938231383}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.58, y: -3, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: -3.05, z: 0}
   m_LocalScale: {x: 0.25, y: 0.25, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2463,6 +2481,20 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &6399985512846370870
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5195264177938231383}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c29cff538c195c249b69c6f2236de67b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.2D.Animation.Runtime::UnityEngine.U2D.Animation.SpriteLibrary
+  m_Library: []
+  m_SpriteLibraryAsset: {fileID: 7108339969198208228, guid: d6ffcbe0c6ddd79488dd1bdaf0f8fbd9, type: 3}
 --- !u!4 &6404291562818038825
 Transform:
   m_ObjectHideFlags: 0
@@ -2751,7 +2783,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 15
+  m_SortingOrder: 16
   m_MaskInteraction: 0
   m_Sprite: {fileID: 289267600648979421, guid: 01eabf6e3da72d242833386233f51bda, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
