@@ -26,7 +26,7 @@ public class EnemyParryReceiver : MonoBehaviour
     {
         if (phaseManager == null)
         {
-            phaseManager = FindObjectOfType<PhaseManager>();
+            phaseManager = FindFirstObjectByType<PhaseManager>();
         }
     }
 

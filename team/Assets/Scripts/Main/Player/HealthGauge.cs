@@ -41,7 +41,7 @@ public class HealthGauge : MonoBehaviour
 
         if (phaseManager == null)
         {
-            phaseManager = FindObjectOfType<PhaseManager>();
+            phaseManager = FindFirstObjectByType<PhaseManager>();
         }
 
         UpdateReceiver();

@@ -19,6 +19,14 @@ public class EnemyAttackController : MonoBehaviour
     [SerializeField] private Transform effectSpawnPoint;
     [SerializeField] private float effectDuration;
 
+    [Header("連続攻撃設定")]
+    private bool isMultiHitAttack;
+    private int currentMultiHitParryCount;
+    private float multiHitTimer;
+    private bool isMultiHitFailed;
+    private bool multiHitTimerStarted;
+    public bool IsMultiHitAttack => isMultiHitAttack && !isMultiHitFailed;
+
     // 現在の攻撃のパリィ受付フレーム数
     private int currentParryFrames;
 
@@ -48,6 +56,21 @@ public class EnemyAttackController : MonoBehaviour
 
     private void Update()
     {
+
+        // 連続攻撃中なら制限時間を計測
+        if (isMultiHitAttack && multiHitTimerStarted && !isMultiHitFailed)
+        {
+            multiHitTimer += Time.deltaTime;
+
+            if (multiHitTimer >= attackData.MultiHitAttackTimeLimit)
+            {
+                multiHitTimerStarted = false;
+                isMultiHitFailed = true;
+                isMultiHitAttack = false;
+                Debug.Log($"連続パリィ失敗！回数：{currentMultiHitParryCount}/" + $"{attackData.MultiHitAttackParryCount}");
+            }
+        }
+
         // 攻撃中は次の攻撃を開始しない
         if (isAttacking)
         {
@@ -80,6 +103,9 @@ public class EnemyAttackController : MonoBehaviour
         ("DownAttack", attackData.downAttackParryFrames)
     };
 
+        // 5連続攻撃を候補に追加
+        availableAttacks.Add((attackData.MultiHitAttackTrigger,0));
+
         DifficultyData difficultyData = DifficultyManager.Instance != null ? DifficultyManager.Instance.CurrentData : null;
 
         if (difficultyData != null)
@@ -101,6 +127,20 @@ public class EnemyAttackController : MonoBehaviour
         int randomIndex = Random.Range(0, availableAttacks.Count);
         var selectedAttack = availableAttacks[randomIndex];
 
+        // 連続攻撃が選択されたか判定
+        isMultiHitAttack = selectedAttack.Trigger == attackData.MultiHitAttackTrigger;
+
+        // 連続攻撃の状態を初期化
+        if (isMultiHitAttack)
+        {
+            currentMultiHitParryCount = 0;
+            multiHitTimer = 0f;
+            isMultiHitFailed = false;
+            multiHitTimerStarted = false;
+
+            Debug.Log("5連続攻撃が選択された");
+        }
+
         // 選ばれた攻撃に対応するパリィ受付フレーム数を設定する
         currentParryFrames = selectedAttack.ParryFrames;
 
@@ -110,14 +150,31 @@ public class EnemyAttackController : MonoBehaviour
         Debug.Log("敵の攻撃：" + selectedAttack.Trigger);
     }
 
+    public void StartMultiHitSequenceEvent()
+    {
+        if (!isMultiHitAttack)
+            return;
+
+        currentMultiHitParryCount = 0;
+        multiHitTimer = 0f;
+        isMultiHitFailed = false;
+        multiHitTimerStarted = true;
+
+        Debug.Log("連続パリィ開始:3秒以内に5回振れ");
+    }
+
     // Animation Event：パリィ受付開始
     public void StartParryEvent()
     {
+        // 連続攻撃中は通常のパリィ受付を使わない
+        if (isMultiHitAttack)
+            return;
+
         parryReceiver.StartParryWindow();
 
-        // 指定時間後にパリィ受付を終了する
         StartCoroutine(EndParryAfterTime());
     }
+
 
     // パリィ受付時間を管理
     private IEnumerator EndParryAfterTime()
@@ -193,5 +250,29 @@ public class EnemyAttackController : MonoBehaviour
 
         // 指定時間後に削除
         Destroy(effect, effectDuration);
+    }
+
+    public void RegisterMultiHitSwing()
+    {
+        // 連続攻撃中でなければ何もしない
+        if (!isMultiHitAttack || isMultiHitFailed || !multiHitTimerStarted)
+            return;
+
+        currentMultiHitParryCount++;
+
+        Debug.Log(
+            $"連続パリィ回数：{currentMultiHitParryCount}/" +
+            $"{attackData.MultiHitAttackParryCount}"
+        );
+
+        // 必要回数に到達したら成功
+        if (currentMultiHitParryCount >= attackData.MultiHitAttackParryCount)
+        {
+            isMultiHitAttack = false;
+            multiHitTimerStarted = false;
+            isMultiHitFailed = false;
+
+            Debug.Log("5連続パリィ成功！");
+        }
     }
 }
