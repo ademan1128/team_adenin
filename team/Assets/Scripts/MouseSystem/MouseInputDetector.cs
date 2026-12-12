@@ -57,7 +57,7 @@ public class MouseInputDetector : MonoBehaviour
 
         if (phaseManager == null)
         {
-            phaseManager = FindObjectOfType<PhaseManager>();
+            phaseManager = FindFirstObjectByType<PhaseManager>();
         }
 
         previousMousePosition = Mouse.current.position.ReadValue();
@@ -98,7 +98,16 @@ public class MouseInputDetector : MonoBehaviour
 
         if (IsSwinging && !wasSwinging && Time.time >= nextSwingTime)
         {
-            nextSwingTime = Time.time + swingCooldown;
+            float currentCooldown = swingCooldown;
+
+            if (phaseManager != null &&
+                phaseManager.CurrentEnemyAttackController != null &&
+                phaseManager.CurrentEnemyAttackController.IsMultiHitAttack)
+            {
+                currentCooldown = 0.05f;
+            }
+
+            nextSwingTime = Time.time + currentCooldown;
 
             if (staminaController.ConsumeStamina())
             {
@@ -106,40 +115,49 @@ public class MouseInputDetector : MonoBehaviour
 
                 Debug.Log("マウススイング成功！");
 
-                // 現在の敵のReceiverを取得
-                EnemyParryReceiver receiver = null;
+                EnemyAttackController attackController = null;
 
                 if (phaseManager != null)
                 {
-                    receiver = phaseManager.CurrentEnemyParryReceiver;
+                    attackController = phaseManager.CurrentEnemyAttackController;
                 }
 
-                if (receiver == null)
+                // 連続攻撃中なら専用カウント
+                if (attackController != null && attackController.IsMultiHitAttack)
                 {
-                    Debug.LogWarning(
-                        "現在の敵にEnemyParryReceiverがありません！"
-                    );
+                    attackController.RegisterMultiHitSwing();
                 }
                 else
                 {
-                    if (receiver.TryParry())
+                    // 通常攻撃なら今まで通りパリィ判定
+                    EnemyParryReceiver receiver = null;
+
+                    if (phaseManager != null)
                     {
-                        Debug.Log("敵へのパリィ成功！");
+                        receiver = phaseManager.CurrentEnemyParryReceiver;
+                    }
+
+                    if (receiver != null)
+                    {
+                        if (receiver.TryParry())
+                            Debug.Log("敵へのパリィ成功");
+                    }
+                    else
+                    {
+                        Debug.LogWarning("Receiverがnullです");
                     }
                 }
             }
-            else
+        }
+
+            // 毎フレームマウス位置を更新
+            previousMousePosition = currentMousePosition;
+            wasSwinging = IsSwinging;
+
+            if (debugbox != null)
             {
-                Debug.Log("スタミナ不足");
+                debugbox.SetActive(IsParryWindowActive);
             }
-        }
-
-        previousMousePosition = currentMousePosition;
-        wasSwinging = IsSwinging;
-
-        if (debugbox != null)
-        {
-            debugbox.SetActive(IsParryWindowActive);
-        }
+        
     }
 }

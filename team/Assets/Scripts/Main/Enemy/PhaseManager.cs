@@ -51,6 +51,8 @@ public class PhaseManager : MonoBehaviour
     // 現在戦闘中の敵のパリィReceiver
     public EnemyParryReceiver CurrentEnemyParryReceiver { get; private set; }
 
+    // 現在戦闘中の敵の攻撃コントローラー
+    public EnemyAttackController CurrentEnemyAttackController { get; private set; }
 
     // SpriteRendererの元の状態を保存
     private Dictionary<SpriteRenderer, bool> spriteRendererStates =
@@ -139,6 +141,7 @@ public class PhaseManager : MonoBehaviour
         // 現在の敵をリセット
         CurrentEnemy = null;
         CurrentEnemyParryReceiver = null;
+        CurrentEnemyAttackController = null;
 
         remainingEnemies = 0;
 
@@ -154,6 +157,13 @@ public class PhaseManager : MonoBehaviour
             EnemyStaminaController controller =
                 enemy.GetComponent<EnemyStaminaController>();
 
+            EnemyAttackController attackController =
+                enemy.GetComponentInChildren<EnemyAttackController>(true);
+
+            if (CurrentEnemyAttackController == null)
+            {
+                CurrentEnemyAttackController = attackController;
+            }
             if (controller != null)
             {
                 // 敵のステータス初期化
