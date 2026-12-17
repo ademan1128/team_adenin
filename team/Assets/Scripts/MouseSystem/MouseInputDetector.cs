@@ -20,6 +20,9 @@ public class MouseInputDetector : MonoBehaviour
     [Header("フェーズ管理")]
     [SerializeField] private PhaseManager phaseManager;
 
+    [Header("アニメーター同期")]
+    [SerializeField] private PlayerAnimationController playerAnimationController;
+
     private Vector2 currentMousePosition;
     private Vector2 previousMousePosition;
     private Vector2 mouseDelta;
@@ -98,6 +101,7 @@ public class MouseInputDetector : MonoBehaviour
 
         if (IsSwinging && !wasSwinging && Time.time >= nextSwingTime)
         {
+
             float currentCooldown = swingCooldown;
 
             if (phaseManager != null &&
@@ -111,6 +115,9 @@ public class MouseInputDetector : MonoBehaviour
 
             if (staminaController.ConsumeStamina())
             {
+                //ここでアニメーションを再生する
+                playerAnimationController.OnMouseSwing();
+
                 lastSwingTime = Time.time;
 
                 Debug.Log("マウススイング成功！");

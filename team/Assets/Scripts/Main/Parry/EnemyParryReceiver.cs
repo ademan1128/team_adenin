@@ -21,6 +21,9 @@ public class EnemyParryReceiver : MonoBehaviour
     // パリィ失敗時の通知
     public event Action OnParryFailure;
 
+    // パリィ成功時のアニメーション開始通知
+    public event Action OnStartParryAnime;
+
 
     private void Awake()
     {
@@ -109,6 +112,9 @@ public class EnemyParryReceiver : MonoBehaviour
 
         // パリィ成功イベントを通知
         OnParrySuccess?.Invoke();
+
+        // パリィ成功時のアニメーション開始イベントを通知
+        OnStartParryAnime?.Invoke();
 
         return true;
     }
