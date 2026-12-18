@@ -38,8 +38,14 @@ public class EnemyAttackController : MonoBehaviour
 
     private float normalAnimatorSpeed;
 
+    // Wave移行中かどうかを確認するための参照
+    private PhaseManager phaseManager;
+
     private void Start()
     {
+        // PhaseManagerを取得
+        phaseManager = FindFirstObjectByType<PhaseManager>();
+
         // DifficultyManagerの初期化完了後に難易度データを取得する
         normalAnimatorSpeed = animator.speed;
 
@@ -77,6 +83,12 @@ public class EnemyAttackController : MonoBehaviour
             return;
         }
 
+        // Wave移行中は攻撃タイマーを進めない
+        if (phaseManager != null && phaseManager.IsTransitioning)
+        {
+            return;
+        }
+
         // 次の攻撃までタイマーを進める
         timer += Time.deltaTime;
 
@@ -104,7 +116,7 @@ public class EnemyAttackController : MonoBehaviour
     };
 
         // 5連続攻撃を候補に追加
-        availableAttacks.Add((attackData.MultiHitAttackTrigger,0));
+        availableAttacks.Add((attackData.MultiHitAttackTrigger, 0));
 
         DifficultyData difficultyData = DifficultyManager.Instance != null ? DifficultyManager.Instance.CurrentData : null;
 
