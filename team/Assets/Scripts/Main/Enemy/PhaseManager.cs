@@ -20,8 +20,22 @@ public class PhaseManager : MonoBehaviour
         public GameObject enemyUI;
     }
 
-    [Header("フェーズ設定")]
-    [SerializeField] private PhaseData[] phases;
+    // ステージ（フェーズの集まり）
+    [System.Serializable]
+    public class StageData
+    {
+        [Header("ステージ名")]
+        public string stageName;
+
+        [Header("このステージのフェーズ（Wave）")]
+        public PhaseData[] phases;
+    }
+
+    [Header("ステージ設定")]
+    [SerializeField] private StageData[] stages;   // 変更 sphases → stages
+
+    [Header("ステージ移行設定")]
+    [SerializeField] public float stageChangeDelay = 5f;   // 次のステージまでの待ち時間（秒）
 
     [Header("Wave演出")]
     [SerializeField] private WaveTransitionUI waveTransitionUI;
@@ -33,7 +47,10 @@ public class PhaseManager : MonoBehaviour
     [SerializeField] private ParryComboManager parryComboManager;
 
 
-    // 現在のフェーズ
+    // 現在のステージ（1始まり）
+    private int currentStage = 1;
+
+    // 現在のフェーズ（ステージ内で1始まり）
     private int currentPhase = 1;
 
     // 残りの敵数
@@ -44,6 +61,13 @@ public class PhaseManager : MonoBehaviour
 
     // ゲームクリア状態
     public bool IsGameClear { get; private set; }
+
+    // Wave・ステージ移行中（バナー表示中・待機中）か。プレイヤー操作・敵攻撃の停止に使う
+    public bool IsTransitioning { get; private set; }
+
+    // 外部（UIなど）から現在位置を見られるようにする
+    public int CurrentStage => currentStage;
+    public int CurrentPhase => currentPhase;
 
     // 現在戦闘中の敵
     public EnemyStaminaController CurrentEnemy { get; private set; }
@@ -59,13 +83,42 @@ public class PhaseManager : MonoBehaviour
         new Dictionary<SpriteRenderer, bool>();
 
 
+    // 現在のステージのフェーズ一覧
+    private PhaseData[] CurrentPhases => stages[currentStage - 1].phases;
+
+    // 全ステージの全フェーズを順に返す（背景・敵・UIの一括非表示などに使う）
+    private IEnumerable<PhaseData> AllPhases()
+    {
+        foreach (StageData stage in stages)
+        {
+            if (stage == null || stage.phases == null)
+                continue;
+
+            foreach (PhaseData phase in stage.phases)
+            {
+                if (phase != null)
+                    yield return phase;
+            }
+        }
+    }
+
+
     // ゲーム開始
     private void Start()
     {
-        if (phases == null || phases.Length == 0)
+        if (stages == null || stages.Length == 0)
         {
-            Debug.LogError("フェーズが設定されていません！");
+            Debug.LogError("ステージが設定されていません！");
             return;
+        }
+
+        foreach (StageData stage in stages)
+        {
+            if (stage == null || stage.phases == null || stage.phases.Length == 0)
+            {
+                Debug.LogError("フェーズが設定されていないステージがあります！");
+                return;
+            }
         }
 
         if (waveTransitionUI == null)
@@ -82,13 +135,15 @@ public class PhaseManager : MonoBehaviour
     // ゲーム開始処理
     private IEnumerator StartGame()
     {
+        IsTransitioning = true;
+
         // プレイヤーと敵の見た目を非表示
         SetBattleVisualsVisible(false);
 
         // WAVE 1 / 3 を表示
         yield return waveTransitionUI.PlayWave(
             currentPhase,
-            phases.Length
+            CurrentPhases.Length
         );
 
         // 最初のフェーズ開始
@@ -96,19 +151,23 @@ public class PhaseManager : MonoBehaviour
 
         // キャラクターの見た目を表示
         SetBattleVisualsVisible(true);
+
+        IsTransitioning = false;
     }
 
 
     // フェーズ開始
     private void StartPhase(int phase)
     {
-        if (phase < 1 || phase > phases.Length)
+        PhaseData[] phasesInStage = CurrentPhases;
+
+        if (phase < 1 || phase > phasesInStage.Length)
             return;
 
-        PhaseData data = phases[phase - 1];
+        PhaseData data = phasesInStage[phase - 1];
 
-        // 背景をすべて非表示
-        foreach (PhaseData p in phases)
+        // 背景をすべて非表示（全ステージ分）
+        foreach (PhaseData p in AllPhases())
         {
             if (p.background != null)
                 p.background.SetActive(false);
@@ -119,8 +178,8 @@ public class PhaseManager : MonoBehaviour
             data.background.SetActive(true);
 
 
-        // 全敵を非表示
-        foreach (PhaseData p in phases)
+        // 全敵を非表示（全ステージ分）
+        foreach (PhaseData p in AllPhases())
         {
             foreach (GameObject enemy in p.enemies)
             {
@@ -130,8 +189,8 @@ public class PhaseManager : MonoBehaviour
         }
 
 
-        // 全敵UIを非表示
-        foreach (PhaseData p in phases)
+        // 全敵UIを非表示（全ステージ分）
+        foreach (PhaseData p in AllPhases())
         {
             if (p.enemyUI != null)
                 p.enemyUI.SetActive(false);
@@ -181,8 +240,7 @@ public class PhaseManager : MonoBehaviour
             else
             {
                 Debug.LogWarning(
-                    enemy.name +
-                    " にEnemyStaminaControllerがありません"
+                    enemy.name + " にEnemyStaminaControllerがありません"
                 );
             }
 
@@ -214,7 +272,7 @@ public class PhaseManager : MonoBehaviour
         }
 
 
-        Debug.Log(data.phaseName + " 開始！");
+        Debug.Log("ステージ" + currentStage + "：" + data.phaseName + " 開始！");
 
         if (remainingEnemies == 0)
         {
@@ -256,48 +314,84 @@ public class PhaseManager : MonoBehaviour
     }
 
 
-    // フェーズ移行
+    // フェーズ・ステージ移行
     private IEnumerator ChangePhase()
     {
         isChangingPhase = true;
 
-        // 最終フェーズ確認
-        if (currentPhase >= phases.Length)
+        // ★ステージ内に次のWaveがある場合
+        if (currentPhase < CurrentPhases.Length)
         {
-            Debug.Log("全フェーズ終了！ゲームクリア！");
+            IsTransitioning = true;
+
+            // プレイヤーと敵の見た目を非表示
+            SetBattleVisualsVisible(false);
+
+            // 次のフェーズへ
+            currentPhase++;
+
+            Debug.Log("次のWaveへ移行します");
+
+            // 次のWave表示
+            yield return waveTransitionUI.PlayWave(
+                currentPhase,
+                CurrentPhases.Length
+            );
+
+            // バナーが消えた後に次の敵を出現
+            StartPhase(currentPhase);
+
+            // プレイヤーと敵の見た目を表示
+            SetBattleVisualsVisible(true);
+
+            Debug.Log("WAVE " + currentPhase + " 開始！");
+
+            IsTransitioning = false;
+            isChangingPhase = false;
+
+            yield break;
+        }
+
+        // 最終ステージの最終Wave → ゲームクリア
+        if (currentStage >= stages.Length)
+        {
+            Debug.Log("全ステージ終了！ゲームクリア！");
 
             IsGameClear = true;
 
             yield break;
         }
 
+        // 次のステージへ
+        IsTransitioning = true;
+
+        Debug.Log("ステージ" + currentStage + "クリア！" + stageChangeDelay + "秒後に次のステージへ");
+
+        // 待機中は操作・敵攻撃が止まる（倒れた敵はそのまま見える）
+        yield return new WaitForSeconds(stageChangeDelay);
 
         // プレイヤーと敵の見た目を非表示
         SetBattleVisualsVisible(false);
 
+        // 次のステージのWave 1へ
+        currentStage++;
+        currentPhase = 1;
 
-        // 次のフェーズへ
-        currentPhase++;
+        Debug.Log("ステージ" + currentStage + "へ移行します");
 
-        Debug.Log("次のWaveへ移行します");
-
-
-        // 次のWave表示
+        // WAVE 1 / N を表示
         yield return waveTransitionUI.PlayWave(
             currentPhase,
-            phases.Length
+            CurrentPhases.Length
         );
 
         // バナーが消えた後に次の敵を出現
         StartPhase(currentPhase);
 
-
         // プレイヤーと敵の見た目を表示
         SetBattleVisualsVisible(true);
 
-
-        Debug.Log("WAVE " + currentPhase + " 開始！");
-
+        IsTransitioning = false;
         isChangingPhase = false;
     }
 
@@ -329,8 +423,8 @@ public class PhaseManager : MonoBehaviour
                 }
             }
 
-            // 全フェーズの敵のスプライトを取得
-            foreach (PhaseData phase in phases)
+            // 全ステージ・全フェーズの敵のスプライトを取得
+            foreach (PhaseData phase in AllPhases())
             {
                 foreach (GameObject enemy in phase.enemies)
                 {
@@ -377,10 +471,10 @@ public class PhaseManager : MonoBehaviour
     private void OnDestroy()
     {
         // 敵のイベント登録解除
-        if (phases == null)
+        if (stages == null)
             return;
 
-        foreach (PhaseData phase in phases)
+        foreach (PhaseData phase in AllPhases())
         {
             foreach (GameObject enemy in phase.enemies)
             {

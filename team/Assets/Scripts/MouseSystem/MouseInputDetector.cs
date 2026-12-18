@@ -76,6 +76,22 @@ public class MouseInputDetector : MonoBehaviour
         if (Mouse.current == null)
             return;
 
+        // Wave移行中は操作を受け付けない
+        // マウス位置だけは更新し続ける（移行終了直後に誤ってスイング判定されるのを防ぐ）
+        if (phaseManager != null && phaseManager.IsTransitioning)
+        {
+            previousMousePosition = Mouse.current.position.ReadValue();
+            IsSwinging = false;
+            wasSwinging = false;
+
+            if (debugbox != null)
+            {
+                debugbox.SetActive(false);
+            }
+
+            return;
+        }
+
         if (Mouse.current.leftButton.wasPressedThisFrame)
         {
             specialMoveController.TryActivateSpecialMove();
@@ -157,14 +173,13 @@ public class MouseInputDetector : MonoBehaviour
             }
         }
 
-            // 毎フレームマウス位置を更新
-            previousMousePosition = currentMousePosition;
-            wasSwinging = IsSwinging;
+        // 毎フレームマウス位置を更新
+        previousMousePosition = currentMousePosition;
+        wasSwinging = IsSwinging;
 
-            if (debugbox != null)
-            {
-                debugbox.SetActive(IsParryWindowActive);
-            }
-        
+        if (debugbox != null)
+        {
+            debugbox.SetActive(IsParryWindowActive);
+        }
     }
 }
