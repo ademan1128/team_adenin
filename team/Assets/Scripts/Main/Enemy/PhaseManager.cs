@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using System.Collections;
 using System.Collections.Generic;
 
@@ -34,8 +35,17 @@ public class PhaseManager : MonoBehaviour
     [Header("ステージ設定")]
     [SerializeField] private StageData[] stages;   // 変更 sphases → stages
 
+    // Wave切り替え前の待ち時間
+    [Header("Wave移行設定")]
+    [SerializeField] private float waveChangeDelay = 1f;   // 敵を倒してから次のWaveパネルが出るまでの待ち時間（秒）
+
     [Header("ステージ移行設定")]
     [SerializeField] public float stageChangeDelay = 5f;   // 次のステージまでの待ち時間（秒）
+
+    // ゲームクリア時の設定
+    [Header("ゲームクリア設定")]
+    [SerializeField] private string clearSceneName = "ClearScene";   // クリア後に移動するシーン名
+    [SerializeField] private float clearSceneDelay = 1f;             // 移動までの待ち時間（秒）
 
     [Header("Wave演出")]
     [SerializeField] private WaveTransitionUI waveTransitionUI;
@@ -43,8 +53,13 @@ public class PhaseManager : MonoBehaviour
     [Header("プレイヤー設定")]
     [SerializeField] private GameObject playerVisualRoot;
 
+    // ステージ移行時にHPを回復する
+    [SerializeField] private HealthGauge healthGauge;
+
     [Header("パリィ設定")]
     [SerializeField] private ParryComboManager parryComboManager;
+    // プレイヤーのパリィモーション用
+    [SerializeField] private PlayerAnimationController playerAnimationController;
 
 
     // 現在のステージ（1始まり）
@@ -106,6 +121,12 @@ public class PhaseManager : MonoBehaviour
     // ゲーム開始
     private void Start()
     {
+        // 未設定ならシーンからHealthGaugeを探す
+        if (healthGauge == null)
+        {
+            healthGauge = FindFirstObjectByType<HealthGauge>();
+        }
+
         if (stages == null || stages.Length == 0)
         {
             Debug.LogError("ステージが設定されていません！");
@@ -264,6 +285,14 @@ public class PhaseManager : MonoBehaviour
             );
         }
 
+        // PlayerAnimationControllerにも現在の敵を渡す
+        if (playerAnimationController != null)
+        {
+            playerAnimationController.SetEnemyParryReceiver(
+                CurrentEnemyParryReceiver
+            );
+        }
+
 
         // 対応する敵UIを表示
         if (data.enemyUI != null)
@@ -319,10 +348,14 @@ public class PhaseManager : MonoBehaviour
     {
         isChangingPhase = true;
 
-        // ★ステージ内に次のWaveがある場合
+        // ステージ内に次のWaveがある場合
         if (currentPhase < CurrentPhases.Length)
         {
+            // 先に移行中にして、待機中も操作・敵攻撃を止める
             IsTransitioning = true;
+
+            // 倒した余韻のための待ち時間（倒れた敵はそのまま見える）
+            yield return new WaitForSeconds(waveChangeDelay);
 
             // プレイヤーと敵の見た目を非表示
             SetBattleVisualsVisible(false);
@@ -359,6 +392,14 @@ public class PhaseManager : MonoBehaviour
 
             IsGameClear = true;
 
+            // 待機中も操作・敵攻撃を止める
+            IsTransitioning = true;
+
+            // 指定時間待ってからクリアシーンへ
+            yield return new WaitForSeconds(clearSceneDelay);
+
+            SceneManager.LoadScene(clearSceneName);
+
             yield break;
         }
 
@@ -376,6 +417,12 @@ public class PhaseManager : MonoBehaviour
         // 次のステージのWave 1へ
         currentStage++;
         currentPhase = 1;
+
+        // プレイヤーのHPを全回復
+        if (healthGauge != null)
+        {
+            healthGauge.ResetHealth();
+        }
 
         Debug.Log("ステージ" + currentStage + "へ移行します");
 

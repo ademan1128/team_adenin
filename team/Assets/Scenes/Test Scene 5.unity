@@ -1230,10 +1230,15 @@ MonoBehaviour:
       - {fileID: 2102678137}
       background: {fileID: 54112289}
       enemyUI: {fileID: 369202155}
+  waveChangeDelay: 0.7
   stageChangeDelay: 5
+  clearSceneName: ClearScene
+  clearSceneDelay: 1
   waveTransitionUI: {fileID: 1763838460}
   playerVisualRoot: {fileID: 1531330998}
+  healthGauge: {fileID: 233103785}
   parryComboManager: {fileID: 3683190170452985321}
+  playerAnimationController: {fileID: 3683190170452985318}
 --- !u!1 &298538608
 GameObject:
   m_ObjectHideFlags: 0
@@ -6460,7 +6465,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimationController
   animator: {fileID: 3683190170452985317}
-  enemyParryReceiver: {fileID: 2058969591}
   tail: {fileID: 1843007731}
 --- !u!114 &3683190170452985319
 MonoBehaviour:
@@ -6475,7 +6479,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpecialMoveController
   parryComboManager: {fileID: 3683190170452985321}
-  enemyAttackController: {fileID: 2058969593}
+  phaseManager: {fileID: 286508374}
   consumeDuration: 3
   slowSpeed: 0.5
 --- !u!114 &3683190170452985320

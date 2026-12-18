@@ -136,6 +136,22 @@ public class HealthGauge : MonoBehaviour
         currentRate = value;
     }
 
+    // HPを全回復する（ステージ移行時など）。揺れ演出なし
+    public void ResetHealth()
+    {
+        // ゲージの途中アニメーションを止める
+        healthImage.DOKill();
+        burnImage.DOKill();
+
+        currentRate = 1f;
+
+        // 赤ゲージ・黄色ゲージ（burn）をなめらかに満タンへ
+        healthImage.DOFillAmount(1f, duration);
+        burnImage.DOFillAmount(1f, duration);
+
+        Debug.Log("HPを全回復しました");
+    }
+
     // ダメージを受ける
     public void TakeDamage(float rate)
     {
