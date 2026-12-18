@@ -47,6 +47,8 @@ public class EnemyStaminaController : MonoBehaviour
     public event Action OnStanceBroken;
     public event Action OnDeath;
 
+    [SerializeField] private SparkEffect sparkEffect;
+    [SerializeField] private SparkEffect sparkEffect1;
 
     // 初期化処理
     private void Start()
@@ -78,21 +80,21 @@ public class EnemyStaminaController : MonoBehaviour
 
 
     // 毎フレーム実行
-    private void Update()
-    {
-        if (!isInitialized || Keyboard.current == null)
-            return;
+    //private void Update()
+    //{
+    //    if (!isInitialized || Keyboard.current == null)
+    //        return;
 
-        if (Keyboard.current[debugDamageKey].wasPressedThisFrame)
-        {
-            TakeDebugDamage();
-        }
+    //    if (Keyboard.current[debugDamageKey].wasPressedThisFrame)
+    //    {
+    //        TakeDebugDamage();
+    //    }
 
-        if (Keyboard.current[debugNextPhaseKey].wasPressedThisFrame)
-        {
-            NextPhase();
-        }
-    }
+    //    if (Keyboard.current[debugNextPhaseKey].wasPressedThisFrame)
+    //    {
+    //        NextPhase();
+    //    }
+    //}
 
 
     // デバッグ用ダメージ処理
@@ -106,6 +108,8 @@ public class EnemyStaminaController : MonoBehaviour
     // パリィ成功時
     public void TakeParryDamage()
     {
+        sparkEffect.Play();
+        sparkEffect1.Play();
         float damage = parryDamage;
 
         // 難易度に応じてパリィ成功時のスタミナ減少量を調整する
@@ -117,6 +121,7 @@ public class EnemyStaminaController : MonoBehaviour
         ApplyDamage(damage);
 
         Debug.Log("敵へのパリィダメージ：" + damage);
+
     }
 
 

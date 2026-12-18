@@ -1,14 +1,16 @@
 using System;
 
 [Serializable]
-public class DialogueData
+public class Dialogue
 {
-    public Dialogue[] dialogues;
+    public string type;
+    public string practiceType;
+    public string name;
+    public string serif;
 }
 
 [Serializable]
-public class Dialogue
+public class DialogueData
 {
-    public string name;
-    public string serif;
+    public Dialogue[] dialogues;
 }

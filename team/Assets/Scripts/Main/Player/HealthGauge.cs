@@ -21,6 +21,9 @@ public class HealthGauge : MonoBehaviour
     [Header("パリィ失敗時のダメージ")]
     [SerializeField] private PhaseManager phaseManager;
 
+    [Header("連続攻撃失敗時のダメージ")]
+    [SerializeField] private float missedMultiHitDamageRate = 0.3f;
+
     [SerializeField] private float missedParryDamageRate = 0.1f;
 
     [Header("撃破後のシーン設定")]
@@ -33,6 +36,9 @@ public class HealthGauge : MonoBehaviour
 
     // 現在イベント登録しているReceiver
     private EnemyParryReceiver currentReceiver;
+
+    // 現在イベント登録している敵の攻撃コントローラー
+    private EnemyAttackController currentAttackController;
 
     private void Start()
     {
@@ -48,70 +54,99 @@ public class HealthGauge : MonoBehaviour
 
     private void Update()
     {
-        if (Keyboard.current != null &&
-            Keyboard.current.jKey.wasPressedThisFrame)
-        {
-            TakeDamage(debugDamageRate);
-        }
+        //if (Keyboard.current != null &&
+        //    Keyboard.current.jKey.wasPressedThisFrame)
+        //{
+        //    TakeDamage(debugDamageRate);
+        //}
 
         // 現在の敵のReceiverを確認
         UpdateReceiver();
     }
 
     // Receiverの切り替え
+    // ReceiverとAttackControllerの切り替え
     private void UpdateReceiver()
     {
         if (phaseManager == null)
             return;
 
-        EnemyStaminaController enemy = phaseManager.CurrentEnemy;
+        // 現在の敵からReceiverを取得
+        EnemyParryReceiver newReceiver = phaseManager.CurrentEnemyParryReceiver;
 
-        EnemyParryReceiver newReceiver = null;
+        // 現在の敵からAttackControllerを取得
+        EnemyAttackController newAttackController =
+            phaseManager.CurrentEnemyAttackController;
 
-        if (enemy != null)
+        // Receiverが変わった場合
+        if (currentReceiver != newReceiver)
         {
-            newReceiver = enemy.GetComponent<EnemyParryReceiver>();
+            // 古いイベント登録を解除
+            if (currentReceiver != null)
+            {
+                currentReceiver.OnParryFailure -= OnParryFailure;
+            }
+
+            currentReceiver = newReceiver;
+
+            // 新しいイベントを登録
+            if (currentReceiver != null)
+            {
+                currentReceiver.OnParryFailure += OnParryFailure;
+            }
         }
 
-        // 同じReceiverなら何もしない
-        if (currentReceiver == newReceiver)
-            return;
-
-        // 古いイベント登録を解除
-        if (currentReceiver != null)
+        // AttackControllerが変わった場合
+        if (currentAttackController != newAttackController)
         {
-            currentReceiver.OnParryFailure -= OnParryFailure;
-        }
+            // 古いイベント登録を解除
+            if (currentAttackController != null)
+            {
+                currentAttackController.OnMultiHitFailure -= OnMultiHitFailure;
+            }
 
-        // 新しいReceiverを設定
-        currentReceiver = newReceiver;
+            currentAttackController = newAttackController;
 
-        // 新しいイベントを登録
-        if (currentReceiver != null)
-        {
-            currentReceiver.OnParryFailure += OnParryFailure;
-
-            Debug.Log(
-                "HP管理：イベント登録先を変更しました → "
-                + currentReceiver.name
-            );
+            // 新しいイベントを登録
+            if (currentAttackController != null)
+            {
+                currentAttackController.OnMultiHitFailure += OnMultiHitFailure;
+            }
         }
     }
 
     // パリィを見逃したとき
+    private void OnMultiHitFailure()
+    {
+        Debug.Log("HealthGauge：連続攻撃失敗イベントを受信！");
+
+        ApplyDamage(
+            missedMultiHitDamageRate,
+            "連続パリィ失敗"
+        );
+    }
+    // 通常パリィの失敗
     private void OnParryFailure()
     {
-        float damageRate = missedParryDamageRate;
+        ApplyDamage(missedParryDamageRate, "通常パリィ失敗");
+    }
 
-        // 難易度に応じてプレイヤーが受けるダメージを調整する
-        if (DifficultyManager.Instance != null && DifficultyManager.Instance.CurrentData != null)
+    // ダメージ処理
+    private void ApplyDamage(float baseDamageRate, string failureType)
+    {
+        float damageRate = baseDamageRate;
+
+        // 難易度によるダメージ倍率
+        if (DifficultyManager.Instance != null &&
+            DifficultyManager.Instance.CurrentData != null)
         {
-            damageRate *= DifficultyManager.Instance.CurrentData.EnemyDamageMultiplier;
+            damageRate *=
+                DifficultyManager.Instance.CurrentData.EnemyDamageMultiplier;
         }
 
         TakeDamage(damageRate);
 
-        Debug.Log("パリィ失敗！Playerが受けたダメージ：" + damageRate);
+        Debug.Log(failureType + "！Playerが受けたダメージ：" + damageRate);
     }
 
     // HPゲージの変動
@@ -183,6 +218,11 @@ public class HealthGauge : MonoBehaviour
         if (currentReceiver != null)
         {
             currentReceiver.OnParryFailure -= OnParryFailure;
+        }
+
+        if (currentAttackController != null)
+        {
+            currentAttackController.OnMultiHitFailure -= OnMultiHitFailure;
         }
 
         healthImage?.DOKill();

@@ -1,6 +1,8 @@
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
+using System;
+
 
 public class EnemyAttackController : MonoBehaviour
 {
@@ -16,8 +18,17 @@ public class EnemyAttackController : MonoBehaviour
 
     [Header("攻撃エフェクト")]
     [SerializeField] private GameObject attackEffectPrefab;
+
+    [SerializeField] private GameObject multiHitAttackEffectPrefab;
+
     [SerializeField] private Transform effectSpawnPoint;
     [SerializeField] private float effectDuration;
+
+    [Header("予兆ライン")]
+    [Tooltip("通常攻撃で、アニメ開始からパリィ受付(StartParryEvent)までの秒数(速度1倍のとき)")]
+    [SerializeField] private float telegraphTime = 1.0f;
+    [Tooltip("連続攻撃で、アニメ開始からStartMultiHitSequenceEventまでの秒数(速度1倍のとき)")]
+    [SerializeField] private float multiHitTelegraphTime = 1.0f;
 
     [Header("連続攻撃設定")]
     private bool isMultiHitAttack;
@@ -25,7 +36,7 @@ public class EnemyAttackController : MonoBehaviour
     private float multiHitTimer;
     private bool isMultiHitFailed;
     private bool multiHitTimerStarted;
-    public bool IsMultiHitAttack => isMultiHitAttack && !isMultiHitFailed;
+    public bool IsMultiHitAttack => isMultiHitAttack;
 
     // 現在の攻撃のパリィ受付フレーム数
     private int currentParryFrames;
@@ -40,6 +51,12 @@ public class EnemyAttackController : MonoBehaviour
 
     // Wave移行中かどうかを確認するための参照
     private PhaseManager phaseManager;
+
+    // 連続攻撃成功イベント
+    public event Action OnMultiHitSuccess;
+
+    // 連続攻撃失敗イベント
+    public event Action OnMultiHitFailure;
 
     private void Start()
     {
@@ -62,23 +79,30 @@ public class EnemyAttackController : MonoBehaviour
 
     private void Update()
     {
-
-        // 連続攻撃中なら制限時間を計測
-        if (isMultiHitAttack && multiHitTimerStarted && !isMultiHitFailed)
+        // 連続攻撃中、制限時間を計測
+        if (multiHitTimerStarted && !isMultiHitFailed)
         {
             multiHitTimer += Time.deltaTime;
 
+            // 制限時間を超えたら失敗
             if (multiHitTimer >= attackData.MultiHitAttackTimeLimit)
             {
                 multiHitTimerStarted = false;
                 isMultiHitFailed = true;
+
+                Debug.Log(
+                    $"連続パリィ失敗！回数：{currentMultiHitParryCount}/" +
+                    $"{attackData.MultiHitAttackParryCount}"
+                );
+
+                OnMultiHitFailure?.Invoke();
+
                 isMultiHitAttack = false;
-                Debug.Log($"連続パリィ失敗！回数：{currentMultiHitParryCount}/" + $"{attackData.MultiHitAttackParryCount}");
             }
         }
 
         // 攻撃中は次の攻撃を開始しない
-        if (isAttacking)
+        if (isAttacking || isMultiHitAttack)
         {
             return;
         }
@@ -92,7 +116,6 @@ public class EnemyAttackController : MonoBehaviour
         // 次の攻撃までタイマーを進める
         timer += Time.deltaTime;
 
-        // 攻撃間隔に達したら攻撃開始
         if (timer >= attackInterval)
         {
             StartAttack();
@@ -104,8 +127,6 @@ public class EnemyAttackController : MonoBehaviour
     {
         isAttacking = true;
         timer = 0f;
-
-        SpawnAttackEffect();
 
         // 全難易度で使用可能な基本攻撃を登録する
         List<(string Trigger, int ParryFrames)> availableAttacks = new List<(string Trigger, int ParryFrames)>
@@ -136,12 +157,21 @@ public class EnemyAttackController : MonoBehaviour
         }
 
         // 難易度によって攻撃数が変わるため、Listの要素数を使用する
-        int randomIndex = Random.Range(0, availableAttacks.Count);
+        int randomIndex = UnityEngine.Random.Range(0, availableAttacks.Count);
         var selectedAttack = availableAttacks[randomIndex];
 
         // 連続攻撃が選択されたか判定
         isMultiHitAttack = selectedAttack.Trigger == attackData.MultiHitAttackTrigger;
 
+        // 攻撃の種類に応じてエフェクトを切り替える
+        if (isMultiHitAttack)
+        {
+            SpawnAttackEffect(multiHitAttackEffectPrefab, multiHitTelegraphTime);
+        }
+        else
+        {
+            SpawnAttackEffect(attackEffectPrefab, telegraphTime);
+        }
         // 連続攻撃の状態を初期化
         if (isMultiHitAttack)
         {
@@ -219,6 +249,12 @@ public class EnemyAttackController : MonoBehaviour
     // Animation Event：攻撃アニメーション終了
     public void FinishAttackEvent()
     {
+        Debug.Log(
+            $"攻撃終了！連続攻撃中：{isMultiHitAttack} / " +
+            $"タイマー稼働中：{multiHitTimerStarted} / " +
+            $"経過時間：{multiHitTimer:F2}秒"
+        );
+
         isAttacking = false;
 
         Debug.Log("敵の攻撃終了！");
@@ -251,16 +287,28 @@ public class EnemyAttackController : MonoBehaviour
     }
 
     // 攻撃エフェクトを生成する
-    private void SpawnAttackEffect()
+    private void SpawnAttackEffect(GameObject effectPrefab, float baseTelegraphTime)
     {
-        // エフェクトを生成
+        if (effectPrefab == null)
+        {
+            Debug.LogWarning("攻撃エフェクトが設定されていません！");
+            return;
+        }
+
         GameObject effect = Instantiate(
-            attackEffectPrefab,
+            effectPrefab,
             effectSpawnPoint.position,
             effectSpawnPoint.rotation
         );
 
-        // 指定時間後に削除
+        // 予兆ラインなら、現在のモーション速度に合わせた長さを渡す
+        if (effect.TryGetComponent(out AttackTelegraph telegraph))
+        {
+            float speed = Mathf.Max(0.01f, animator.speed);
+            telegraph.Initialize(baseTelegraphTime / speed);
+            return; // 自分で消えるので、Destroyは不要
+        }
+
         Destroy(effect, effectDuration);
     }
 
@@ -280,11 +328,27 @@ public class EnemyAttackController : MonoBehaviour
         // 必要回数に到達したら成功
         if (currentMultiHitParryCount >= attackData.MultiHitAttackParryCount)
         {
-            isMultiHitAttack = false;
             multiHitTimerStarted = false;
             isMultiHitFailed = false;
 
+            if (phaseManager != null)
+            {
+                EnemyStaminaController enemy = phaseManager.CurrentEnemy;
+
+                if (enemy != null)
+                {
+                    enemy.TakeParryDamage();
+                }
+                else
+                {
+                    Debug.LogWarning("敵のスタミナ管理クラスが取得できません！");
+                }
+            }
+            OnMultiHitSuccess?.Invoke();
+
             Debug.Log("5連続パリィ成功！");
+
+            isMultiHitAttack = false;
         }
     }
 }

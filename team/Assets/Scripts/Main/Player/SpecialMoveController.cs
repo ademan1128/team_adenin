@@ -13,6 +13,7 @@ public class SpecialMoveController : MonoBehaviour
     [Header("スロー設定")]
     [SerializeField] private float slowSpeed = 0.5f;
 
+    [SerializeField] private RevealEffect revealEffect;
     // 未設定ならシーンから探す
     private void Start()
     {
@@ -40,7 +41,7 @@ public class SpecialMoveController : MonoBehaviour
         {
             return false;
         }
-
+        revealEffect.Play();
         Debug.Log("必殺技発動！");
 
         // 敵をスローにする
@@ -85,6 +86,8 @@ public class SpecialMoveController : MonoBehaviour
         {
             target.SetSlowMotion(false);
         }
+
+        revealEffect.Back();
 
         Debug.Log("必殺技終了！");
     }

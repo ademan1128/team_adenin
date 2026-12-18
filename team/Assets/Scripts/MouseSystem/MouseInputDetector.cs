@@ -84,10 +84,10 @@ public class MouseInputDetector : MonoBehaviour
             IsSwinging = false;
             wasSwinging = false;
 
-            if (debugbox != null)
-            {
-                debugbox.SetActive(false);
-            }
+            //if (debugbox != null)
+            //{
+            //    debugbox.SetActive(false);
+            //}
 
             return;
         }
@@ -177,9 +177,9 @@ public class MouseInputDetector : MonoBehaviour
         previousMousePosition = currentMousePosition;
         wasSwinging = IsSwinging;
 
-        if (debugbox != null)
-        {
-            debugbox.SetActive(IsParryWindowActive);
-        }
+        //if (debugbox != null)
+        //{
+        //    debugbox.SetActive(IsParryWindowActive);
+        //}
     }
 }

@@ -1,0 +1,1963 @@
+fileFormatVersion: 2
+guid: ea150edb5806f894192c2f8b96e6fdf7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4926276387510557311
+    second: RevealEffect_0
+  - first:
+      213: 6039735860735136331
+    second: RevealEffect_1
+  - first:
+      213: 4118631372241338811
+    second: RevealEffect_2
+  - first:
+      213: 2951174836423430445
+    second: RevealEffect_3
+  - first:
+      213: -6618492063434088847
+    second: RevealEffect_4
+  - first:
+      213: 7786106645012058394
+    second: RevealEffect_5
+  - first:
+      213: -5597105757140462192
+    second: RevealEffect_6
+  - first:
+      213: -977147591341308543
+    second: RevealEffect_7
+  - first:
+      213: -4171942243311730895
+    second: RevealEffect_8
+  - first:
+      213: -2569464917810971891
+    second: RevealEffect_9
+  - first:
+      213: 2522078896404004755
+    second: RevealEffect_10
+  - first:
+      213: -5941793573300224657
+    second: RevealEffect_11
+  - first:
+      213: 7854748043065931194
+    second: RevealEffect_12
+  - first:
+      213: -8547167935419194107
+    second: RevealEffect_13
+  - first:
+      213: 5283988136189722891
+    second: RevealEffect_14
+  - first:
+      213: 5291215688165472205
+    second: RevealEffect_15
+  - first:
+      213: -6567758883221132188
+    second: RevealEffect_16
+  - first:
+      213: 1027696498954125287
+    second: RevealEffect_17
+  - first:
+      213: -4202716330438240967
+    second: RevealEffect_18
+  - first:
+      213: 4105300782815893632
+    second: RevealEffect_19
+  - first:
+      213: -5160386424677633618
+    second: RevealEffect_20
+  - first:
+      213: 6315088264378094257
+    second: RevealEffect_21
+  - first:
+      213: -2552013934304535620
+    second: RevealEffect_22
+  - first:
+      213: 6570475120283963777
+    second: RevealEffect_23
+  - first:
+      213: 6700117101428880460
+    second: RevealEffect_24
+  - first:
+      213: -6621988192483032860
+    second: RevealEffect_25
+  - first:
+      213: -2688832146356237010
+    second: RevealEffect_26
+  - first:
+      213: -6917560637577611270
+    second: RevealEffect_27
+  - first:
+      213: -7292596287692914416
+    second: RevealEffect_28
+  - first:
+      213: -4886563484439831093
+    second: RevealEffect_29
+  - first:
+      213: -3089250326688579265
+    second: RevealEffect_30
+  - first:
+      213: -1429087139273359226
+    second: RevealEffect_31
+  - first:
+      213: -7094718470230421289
+    second: RevealEffect_32
+  - first:
+      213: -7240683764324143910
+    second: RevealEffect_33
+  - first:
+      213: 7221889668887639757
+    second: RevealEffect_34
+  - first:
+      213: -8751033238711961687
+    second: RevealEffect_35
+  - first:
+      213: 7351220419847912672
+    second: RevealEffect_36
+  - first:
+      213: 737574230852531749
+    second: RevealEffect_37
+  - first:
+      213: 428842698315414189
+    second: RevealEffect_38
+  - first:
+      213: -2609477032613285091
+    second: RevealEffect_39
+  - first:
+      213: -8088577471794046554
+    second: RevealEffect_40
+  - first:
+      213: -6636226356380735626
+    second: RevealEffect_41
+  - first:
+      213: 5859045181184166544
+    second: RevealEffect_42
+  - first:
+      213: 8398986729255291401
+    second: RevealEffect_43
+  - first:
+      213: 9220276392983637218
+    second: RevealEffect_44
+  - first:
+      213: 8832432004317782846
+    second: RevealEffect_45
+  - first:
+      213: 4138773279399664976
+    second: RevealEffect_46
+  - first:
+      213: 1827918232483957658
+    second: RevealEffect_47
+  - first:
+      213: 2690408724650715011
+    second: RevealEffect_48
+  - first:
+      213: -1268837665602651306
+    second: RevealEffect_49
+  - first:
+      213: -5322284051875820509
+    second: RevealEffect_50
+  - first:
+      213: 184070244066409807
+    second: RevealEffect_51
+  - first:
+      213: -8227323520492363027
+    second: RevealEffect_52
+  - first:
+      213: -5907292606857601860
+    second: RevealEffect_53
+  - first:
+      213: 72925549104301515
+    second: RevealEffect_54
+  - first:
+      213: -7117498021495792521
+    second: RevealEffect_55
+  - first:
+      213: 903261660280702462
+    second: RevealEffect_56
+  - first:
+      213: -7851818724390511781
+    second: RevealEffect_57
+  - first:
+      213: 7017993150200309677
+    second: RevealEffect_58
+  - first:
+      213: 1141295826642424222
+    second: RevealEffect_59
+  - first:
+      213: -7518671097810967257
+    second: RevealEffect_60
+  - first:
+      213: -5363644858219613541
+    second: RevealEffect_61
+  - first:
+      213: -5701165654114149267
+    second: RevealEffect_62
+  - first:
+      213: 2012983513368161065
+    second: RevealEffect_63
+  - first:
+      213: -3039139537975838603
+    second: RevealEffect_64
+  - first:
+      213: -3437269593060599019
+    second: RevealEffect_65
+  - first:
+      213: 5172558441259868462
+    second: RevealEffect_66
+  - first:
+      213: -6238306807802261661
+    second: RevealEffect_67
+  - first:
+      213: -2409959086973505069
+    second: RevealEffect_68
+  - first:
+      213: -5488117315067219441
+    second: RevealEffect_69
+  - first:
+      213: 179245828204866026
+    second: RevealEffect_70
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RevealEffect_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 321
+        width: 359
+        height: 620
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7a16fe1646ad5440800000000000000
+      internalID: 4926276387510557311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_1
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 929
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b425e44f3c371d350800000000000000
+      internalID: 6039735860735136331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_2
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 0
+        width: 1144
+        height: 941
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb1893f5961582930800000000000000
+      internalID: 4118631372241338811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_3
+      rect:
+        serializedVersion: 2
+        x: 1445
+        y: 922
+        width: 19
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d211713b0eda4f820800000000000000
+      internalID: 2951174836423430445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_4
+      rect:
+        serializedVersion: 2
+        x: 1383
+        y: 640
+        width: 262
+        height: 225
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17ed44ad8846624a0800000000000000
+      internalID: -6618492063434088847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_5
+      rect:
+        serializedVersion: 2
+        x: 1422
+        y: 867
+        width: 10
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a119047bdbecd0c60800000000000000
+      internalID: 7786106645012058394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_6
+      rect:
+        serializedVersion: 2
+        x: 1463
+        y: 883
+        width: 17
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0955957f7f51352b0800000000000000
+      internalID: -5597105757140462192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_7
+      rect:
+        serializedVersion: 2
+        x: 1503
+        y: 883
+        width: 35
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18509fc51797072f0800000000000000
+      internalID: -977147591341308543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_8
+      rect:
+        serializedVersion: 2
+        x: 1543
+        y: 842
+        width: 82
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13f35f332a84a16c0800000000000000
+      internalID: -4171942243311730895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_9
+      rect:
+        serializedVersion: 2
+        x: 1549
+        y: 890
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0b7c07554d675cd0800000000000000
+      internalID: -2569464917810971891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_10
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 802
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39f7babc469300320800000000000000
+      internalID: 2522078896404004755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_11
+      rect:
+        serializedVersion: 2
+        x: 1616
+        y: 721
+        width: 37
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6dbdbed9328a8da0800000000000000
+      internalID: -5941793573300224657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_12
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 760
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab5b32b9abba10d60800000000000000
+      internalID: 7854748043065931194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_13
+      rect:
+        serializedVersion: 2
+        x: 1453
+        y: 458
+        width: 104
+        height: 228
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 505eabd2c0c526980800000000000000
+      internalID: -8547167935419194107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_14
+      rect:
+        serializedVersion: 2
+        x: 1461
+        y: 569
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0187fec63f745940800000000000000
+      internalID: 5283988136189722891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_15
+      rect:
+        serializedVersion: 2
+        x: 1549
+        y: 560
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc7b31362ac2e6940800000000000000
+      internalID: 5291215688165472205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_16
+      rect:
+        serializedVersion: 2
+        x: 1607
+        y: 542
+        width: 36
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46c203bd712aad4a0800000000000000
+      internalID: -6567758883221132188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_17
+      rect:
+        serializedVersion: 2
+        x: 1421
+        y: 534
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7efb215558c134e00800000000000000
+      internalID: 1027696498954125287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_18
+      rect:
+        serializedVersion: 2
+        x: 1559
+        y: 553
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 935de70b3c3fca5c0800000000000000
+      internalID: -4202716330438240967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_19
+      rect:
+        serializedVersion: 2
+        x: 1573
+        y: 542
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 088dfd7af45f8f830800000000000000
+      internalID: 4105300782815893632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_20
+      rect:
+        serializedVersion: 2
+        x: 1383
+        y: 526
+        width: 23
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea1775d33ef9268b0800000000000000
+      internalID: -5160386424677633618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_21
+      rect:
+        serializedVersion: 2
+        x: 1444
+        y: 519
+        width: 21
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b29e735153b3a750800000000000000
+      internalID: 6315088264378094257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_22
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 423
+        width: 23
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbb5eef09dc659cd0800000000000000
+      internalID: -2552013934304535620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_23
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 430
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 181511e5f440f2b50800000000000000
+      internalID: 6570475120283963777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_24
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 0
+        width: 347
+        height: 448
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c44303841099bfc50800000000000000
+      internalID: 6700117101428880460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_25
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 439
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e0c730e2d8f914a0800000000000000
+      internalID: -6621988192483032860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_26
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 453
+        width: 25
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2d09cfa8695faad0800000000000000
+      internalID: -2688832146356237010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_27
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 433
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af736fc3043efff90800000000000000
+      internalID: -6917560637577611270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_28
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 461
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0114bbd605e7bca90800000000000000
+      internalID: -7292596287692914416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_29
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 453
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcd9199a6607f2cb0800000000000000
+      internalID: -4886563484439831093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_30
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 436
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f31c7770237c025d0800000000000000
+      internalID: -3089250326688579265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_31
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 445
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 680488681dcda2ce0800000000000000
+      internalID: -1429087139273359226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_32
+      rect:
+        serializedVersion: 2
+        x: 1314
+        y: 0
+        width: 349
+        height: 459
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d05388042f7a8d90800000000000000
+      internalID: -7094718470230421289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_33
+      rect:
+        serializedVersion: 2
+        x: 1407
+        y: 460
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adc6588aa7ce38b90800000000000000
+      internalID: -7240683764324143910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_34
+      rect:
+        serializedVersion: 2
+        x: 1407
+        y: 440
+        width: 7
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc67c11046e493460800000000000000
+      internalID: 7221889668887639757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_35
+      rect:
+        serializedVersion: 2
+        x: 1413
+        y: 392
+        width: 57
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a7ffe462a51e8680800000000000000
+      internalID: -8751033238711961687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_36
+      rect:
+        serializedVersion: 2
+        x: 1421
+        y: 492
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ecf1aef508c40660800000000000000
+      internalID: 7351220419847912672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_37
+      rect:
+        serializedVersion: 2
+        x: 1427
+        y: 468
+        width: 32
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5267279ead36c3a00800000000000000
+      internalID: 737574230852531749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_38
+      rect:
+        serializedVersion: 2
+        x: 1565
+        y: 469
+        width: 12
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daa3c99792e83f500800000000000000
+      internalID: 428842698315414189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_39
+      rect:
+        serializedVersion: 2
+        x: 1590
+        y: 435
+        width: 41
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d137b85e67649cbd0800000000000000
+      internalID: -2609477032613285091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_40
+      rect:
+        serializedVersion: 2
+        x: 1590
+        y: 459
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a91d7ff4a99fbf80800000000000000
+      internalID: -8088577471794046554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_41
+      rect:
+        serializedVersion: 2
+        x: 1632
+        y: 471
+        width: 17
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67767d20a4367e3a0800000000000000
+      internalID: -6636226356380735626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_42
+      rect:
+        serializedVersion: 2
+        x: 1559
+        y: 364
+        width: 34
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09a427bbc828f4150800000000000000
+      internalID: 5859045181184166544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_43
+      rect:
+        serializedVersion: 2
+        x: 1612
+        y: 346
+        width: 43
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90a4b763ee13f8470800000000000000
+      internalID: 8398986729255291401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_44
+      rect:
+        serializedVersion: 2
+        x: 1614
+        y: 388
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2eca5be378005ff70800000000000000
+      internalID: 9220276392983637218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_45
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 342
+        width: 30
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3327289c1a139a70800000000000000
+      internalID: 8832432004317782846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_46
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 363
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05dde749e50ef6930800000000000000
+      internalID: 4138773279399664976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_47
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 323
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9b8aad92f11e5910800000000000000
+      internalID: 1827918232483957658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_48
+      rect:
+        serializedVersion: 2
+        x: 1575
+        y: 317
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 387ea6d0b70465520800000000000000
+      internalID: 2690408724650715011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_49
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 296
+        width: 21
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65b3e10adde246ee0800000000000000
+      internalID: -1268837665602651306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_50
+      rect:
+        serializedVersion: 2
+        x: 1581
+        y: 309
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32c073e7ad27326b0800000000000000
+      internalID: -5322284051875820509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_51
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 216
+        width: 51
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4d3c4769e2fd8200800000000000000
+      internalID: 184070244066409807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_52
+      rect:
+        serializedVersion: 2
+        x: 1559
+        y: 293
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de226dc29dca2dd80800000000000000
+      internalID: -8227323520492363027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_53
+      rect:
+        serializedVersion: 2
+        x: 1565
+        y: 257
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbc16f71ca4150ea0800000000000000
+      internalID: -5907292606857601860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_54
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 133
+        width: 57
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc589698665130100800000000000000
+      internalID: 72925549104301515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_55
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 216
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77c92337241993d90800000000000000
+      internalID: -7117498021495792521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_56
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 232
+        width: 18
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef5c240c1b7098c00800000000000000
+      internalID: 903261660280702462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_57
+      rect:
+        serializedVersion: 2
+        x: 1563
+        y: 208
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5b51fb887cb80390800000000000000
+      internalID: -7851818724390511781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_58
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 201
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da760d1569be46160800000000000000
+      internalID: 7017993150200309677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_59
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 166
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9158aae182b6df00800000000000000
+      internalID: 1141295826642424222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_60
+      rect:
+        serializedVersion: 2
+        x: 1632
+        y: 177
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7252bffd87058a790800000000000000
+      internalID: -7518671097810967257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_61
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 25
+        width: 45
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9238745b618095b0800000000000000
+      internalID: -5363644858219613541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_62
+      rect:
+        serializedVersion: 2
+        x: 1577
+        y: 74
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6c5edc2b0461e0b0800000000000000
+      internalID: -5701165654114149267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_63
+      rect:
+        serializedVersion: 2
+        x: 1582
+        y: 72
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92be60517dd8feb10800000000000000
+      internalID: 2012983513368161065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_64
+      rect:
+        serializedVersion: 2
+        x: 1624
+        y: 62
+        width: 48
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 578fa1831bec2d5d0800000000000000
+      internalID: -3039139537975838603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_65
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 48
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51b1f5c348d5c40d0800000000000000
+      internalID: -3437269593060599019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_66
+      rect:
+        serializedVersion: 2
+        x: 1565
+        y: 47
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e212e373f7e98c740800000000000000
+      internalID: 5172558441259868462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_67
+      rect:
+        serializedVersion: 2
+        x: 1565
+        y: 36
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36f8b01a2051d69a0800000000000000
+      internalID: -6238306807802261661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_68
+      rect:
+        serializedVersion: 2
+        x: 1570
+        y: 37
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d138b99afa1e8ed0800000000000000
+      internalID: -2409959086973505069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_69
+      rect:
+        serializedVersion: 2
+        x: 1573
+        y: 23
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f027fb5116a46d3b0800000000000000
+      internalID: -5488117315067219441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RevealEffect_70
+      rect:
+        serializedVersion: 2
+        x: 1585
+        y: 20
+        width: 21
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae92f9d812fcc7200800000000000000
+      internalID: 179245828204866026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      RevealEffect_0: 4926276387510557311
+      RevealEffect_1: 6039735860735136331
+      RevealEffect_10: 2522078896404004755
+      RevealEffect_11: -5941793573300224657
+      RevealEffect_12: 7854748043065931194
+      RevealEffect_13: -8547167935419194107
+      RevealEffect_14: 5283988136189722891
+      RevealEffect_15: 5291215688165472205
+      RevealEffect_16: -6567758883221132188
+      RevealEffect_17: 1027696498954125287
+      RevealEffect_18: -4202716330438240967
+      RevealEffect_19: 4105300782815893632
+      RevealEffect_2: 4118631372241338811
+      RevealEffect_20: -5160386424677633618
+      RevealEffect_21: 6315088264378094257
+      RevealEffect_22: -2552013934304535620
+      RevealEffect_23: 6570475120283963777
+      RevealEffect_24: 6700117101428880460
+      RevealEffect_25: -6621988192483032860
+      RevealEffect_26: -2688832146356237010
+      RevealEffect_27: -6917560637577611270
+      RevealEffect_28: -7292596287692914416
+      RevealEffect_29: -4886563484439831093
+      RevealEffect_3: 2951174836423430445
+      RevealEffect_30: -3089250326688579265
+      RevealEffect_31: -1429087139273359226
+      RevealEffect_32: -7094718470230421289
+      RevealEffect_33: -7240683764324143910
+      RevealEffect_34: 7221889668887639757
+      RevealEffect_35: -8751033238711961687
+      RevealEffect_36: 7351220419847912672
+      RevealEffect_37: 737574230852531749
+      RevealEffect_38: 428842698315414189
+      RevealEffect_39: -2609477032613285091
+      RevealEffect_4: -6618492063434088847
+      RevealEffect_40: -8088577471794046554
+      RevealEffect_41: -6636226356380735626
+      RevealEffect_42: 5859045181184166544
+      RevealEffect_43: 8398986729255291401
+      RevealEffect_44: 9220276392983637218
+      RevealEffect_45: 8832432004317782846
+      RevealEffect_46: 4138773279399664976
+      RevealEffect_47: 1827918232483957658
+      RevealEffect_48: 2690408724650715011
+      RevealEffect_49: -1268837665602651306
+      RevealEffect_5: 7786106645012058394
+      RevealEffect_50: -5322284051875820509
+      RevealEffect_51: 184070244066409807
+      RevealEffect_52: -8227323520492363027
+      RevealEffect_53: -5907292606857601860
+      RevealEffect_54: 72925549104301515
+      RevealEffect_55: -7117498021495792521
+      RevealEffect_56: 903261660280702462
+      RevealEffect_57: -7851818724390511781
+      RevealEffect_58: 7017993150200309677
+      RevealEffect_59: 1141295826642424222
+      RevealEffect_6: -5597105757140462192
+      RevealEffect_60: -7518671097810967257
+      RevealEffect_61: -5363644858219613541
+      RevealEffect_62: -5701165654114149267
+      RevealEffect_63: 2012983513368161065
+      RevealEffect_64: -3039139537975838603
+      RevealEffect_65: -3437269593060599019
+      RevealEffect_66: 5172558441259868462
+      RevealEffect_67: -6238306807802261661
+      RevealEffect_68: -2409959086973505069
+      RevealEffect_69: -5488117315067219441
+      RevealEffect_7: -977147591341308543
+      RevealEffect_70: 179245828204866026
+      RevealEffect_8: -4171942243311730895
+      RevealEffect_9: -2569464917810971891
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class ParryComboManager : MonoBehaviour
 {
@@ -28,6 +29,9 @@ public class ParryComboManager : MonoBehaviour
 
     // ゲージ消費中かどうか
     public bool IsConsumingGauge { get; private set; }
+
+    [Header("デバッグ設定")]
+    [SerializeField] private float debugGaugeIncrease = 20f;
 
     // オブジェクトが有効になったとき
     private void OnEnable()
@@ -148,4 +152,15 @@ public class ParryComboManager : MonoBehaviour
 
         Debug.Log("コンボリセット！");
     }
+
+    //private void Update()
+    //{
+    //    // Hキーで必殺ゲージを増やす
+    //    if (Keyboard.current != null && Keyboard.current.hKey.wasPressedThisFrame)
+    //    {
+    //        SetSpecialGauge(SpecialGauge + debugGaugeIncrease);
+
+    //        Debug.Log("デバッグ用ゲージ増加：" + SpecialGauge);
+    //    }
+    //}
 }

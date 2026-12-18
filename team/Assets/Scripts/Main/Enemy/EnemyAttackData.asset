@@ -22,5 +22,5 @@ MonoBehaviour:
   _specialAttackParryFrames: 0
   _multiHitAttackTrigger: MultiHitAttack
   _multiHitAttackParryCount: 5
-  _multiHitAttackTimeLimit: 2.5
+  _multiHitAttackTimeLimit: 1.5
   _multiHitParryWindow: 1
