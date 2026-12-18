@@ -5,8 +5,8 @@ public class PlayerAnimationController : MonoBehaviour
     [Header("Animator")]
     [SerializeField] private Animator animator;
 
-    [Header("ó‚¯—¬‚¹‚½‚©”»’è")]
-    [SerializeField] private EnemyParryReceiver enemyParryReceiver;
+    // PhaseManager‚©‚çŒ»İ‚Ì“G‚ğó‚¯æ‚é
+    private EnemyParryReceiver enemyParryReceiver;
 
     [Header("Tail")]
     [SerializeField] private GameObject tail;
@@ -14,14 +14,52 @@ public class PlayerAnimationController : MonoBehaviour
 
     private void Start()
     {
-        // ƒCƒxƒ“ƒg‚ğ“o˜^iw“Çj
-        enemyParryReceiver.OnStartParryAnime += PlayParry;
         tail.SetActive(false);
     }
+
+    // —LŒø‚É‚È‚Á‚½‚Æ‚«‚ÉƒCƒxƒ“ƒg“o˜^
+    private void OnEnable()
+    {
+        if (enemyParryReceiver != null)
+        {
+            enemyParryReceiver.OnStartParryAnime -= PlayParry;
+            enemyParryReceiver.OnStartParryAnime += PlayParry;
+        }
+    }
+
+    // –³Œø‚É‚È‚Á‚½‚Æ‚«‚ÉƒCƒxƒ“ƒg‰ğœ
+    private void OnDisable()
+    {
+        if (enemyParryReceiver != null)
+        {
+            enemyParryReceiver.OnStartParryAnime -= PlayParry;
+        }
+    }
+
+    // PhaseManager‚©‚çŒ»İ‚Ì“G‚ğó‚¯æ‚é
+    public void SetEnemyParryReceiver(EnemyParryReceiver receiver)
+    {
+        // ŒÃ‚¢“G‚ÌƒCƒxƒ“ƒg“o˜^‚ğ‰ğœ
+        if (enemyParryReceiver != null)
+        {
+            enemyParryReceiver.OnStartParryAnime -= PlayParry;
+        }
+
+        // V‚µ‚¢“G‚ğİ’è
+        enemyParryReceiver = receiver;
+
+        // V‚µ‚¢“G‚ÌƒCƒxƒ“ƒg‚ğ“o˜^
+        if (enemyParryReceiver != null)
+        {
+            enemyParryReceiver.OnStartParryAnime += PlayParry;
+        }
+    }
+
     public void StartGuard()
     {
         animator.SetTrigger("kamae");
     }
+
     public void PlayParry()
     {
         tail.SetActive(true);
