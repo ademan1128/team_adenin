@@ -8,7 +8,7 @@ public class SpecialMoveController : MonoBehaviour
     [SerializeField] private PhaseManager phaseManager;   // “G‚Ì’¼ÚQÆ‚ğ‚â‚ß‚ÄPhaseManager‚ğQÆ
 
     [Header("•KE‹Zİ’è")]
-    [SerializeField] private float consumeDuration = 3f;
+    [SerializeField] private float consumeDuration = 1f;
 
     [Header("ƒXƒ[İ’è")]
     [SerializeField] private float slowSpeed = 0.5f;
